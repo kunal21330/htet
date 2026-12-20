@@ -1,1200 +1,263 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>A Little Apology for Shubhi ♡</title>
-
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    :root {
-      --pink: #f29ab8;
-      --pink-light: #ffd5e2;
-      --text: #f9edf3;
-      --muted: #cbb8c3;
-      --border: rgba(255, 255, 255, 0.12);
-      --card: rgba(255, 255, 255, 0.07);
-    }
-
-    body {
-      min-height: 100vh;
-      font-family:
-        "Segoe UI",
-        system-ui,
-        -apple-system,
-        BlinkMacSystemFont,
-        sans-serif;
-
-      color: var(--text);
-
-      background:
-        radial-gradient(
-          circle at 15% 15%,
-          rgba(242, 154, 184, 0.18),
-          transparent 30%
-        ),
-        radial-gradient(
-          circle at 85% 85%,
-          rgba(160, 130, 220, 0.14),
-          transparent 30%
-        ),
-        linear-gradient(
-          145deg,
-          #120e17,
-          #211522 50%,
-          #10151f
-        );
-
-      display: flex;
-      justify-content: center;
-      align-items: center;
-
-      padding: 20px;
-      overflow-x: hidden;
-    }
-
-    /* --------------------------------
-       BACKGROUND DECORATIONS
-    -------------------------------- */
-
-    .background-heart {
-      position: fixed;
-      pointer-events: none;
-      opacity: 0;
-      font-size: 18px;
-      animation: floatHeart linear forwards;
-      z-index: 0;
-    }
-
-    @keyframes floatHeart {
-      0% {
-        transform: translateY(20px) scale(0.5) rotate(0deg);
-        opacity: 0;
-      }
-
-      15% {
-        opacity: 0.55;
-      }
-
-      100% {
-        transform:
-          translateY(-110vh)
-          translateX(40px)
-          scale(1.2)
-          rotate(25deg);
-        opacity: 0;
-      }
-    }
-
-    /* --------------------------------
-       MAIN STORY
-    -------------------------------- */
-
-    .story {
-      position: relative;
-      z-index: 2;
-
-      width: min(720px, 100%);
-      min-height: 650px;
-
-      display: flex;
-      justify-content: center;
-      align-items: center;
-
-      padding: 35px 25px;
-
-      border-radius: 30px;
-
-      border: 1px solid var(--border);
-
-      background:
-        radial-gradient(
-          circle at 20% 15%,
-          rgba(255, 180, 205, 0.08),
-          transparent 30%
-        ),
-        linear-gradient(
-          145deg,
-          rgba(255,255,255,0.06),
-          rgba(255,255,255,0.025)
-        );
-
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-
-      box-shadow:
-        0 30px 80px rgba(0,0,0,0.35),
-        inset 0 1px 0 rgba(255,255,255,0.08);
-
-      overflow: hidden;
-    }
-
-    .screen {
-      width: min(590px, 100%);
-      text-align: center;
-
-      animation: screenIn 0.55s ease both;
-    }
-
-    @keyframes screenIn {
-      from {
-        opacity: 0;
-        transform: translateY(18px) scale(0.98);
-      }
-
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
-    }
-
-    /* --------------------------------
-       TEXT
-    -------------------------------- */
-
-    .eyebrow {
-      color: #d9c6d0;
-
-      font-size: 0.75rem;
-      letter-spacing: 0.17em;
-
-      text-transform: uppercase;
-
-      margin-bottom: 15px;
-    }
-
-    h1 {
-      font-size: clamp(2.2rem, 8vw, 4rem);
-      line-height: 1.02;
-
-      letter-spacing: -0.05em;
-
-      margin-bottom: 18px;
-    }
-
-    h2 {
-      font-size: clamp(2rem, 7vw, 3.25rem);
-      line-height: 1.05;
-
-      letter-spacing: -0.045em;
-
-      margin-bottom: 18px;
-    }
-
-    .subtitle {
-      color: var(--muted);
-
-      font-size: 1rem;
-      line-height: 1.7;
-
-      max-width: 500px;
-
-      margin: 0 auto 28px;
-    }
-
-    /* --------------------------------
-       HEART BUTTON
-    -------------------------------- */
-
-    .heart-button {
-      width: 96px;
-      height: 96px;
-
-      border-radius: 50%;
-
-      border: 1px solid rgba(255,255,255,0.3);
-
-      background:
-        radial-gradient(
-          circle at 35% 30%,
-          #ffb4d0,
-          #d96f9b 50%,
-          #7b3155
-        );
-
-      color: white;
-
-      font-size: 42px;
-
-      cursor: pointer;
-
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-
-      box-shadow:
-        0 15px 40px rgba(242,154,184,0.3),
-        inset 0 1px 0 rgba(255,255,255,0.35);
-
-      transition:
-        transform 0.2s ease,
-        box-shadow 0.2s ease;
-    }
-
-    .heart-button:hover {
-      transform: scale(1.06) translateY(-3px);
-
-      box-shadow:
-        0 20px 50px rgba(242,154,184,0.42),
-        inset 0 1px 0 rgba(255,255,255,0.35);
-    }
-
-    .heart-button:active {
-      transform: scale(0.94);
-    }
-
-    .tap-text {
-      margin-top: 13px;
-
-      color: #dcbfca;
-
-      font-size: 0.82rem;
-    }
-
-    /* --------------------------------
-       PROGRESS
-    -------------------------------- */
-
-    .progress {
-      display: flex;
-      justify-content: center;
-
-      gap: 6px;
-
-      margin-bottom: 26px;
-    }
-
-    .progress-dot {
-      width: 20px;
-      height: 5px;
-
-      border-radius: 999px;
-
-      background: rgba(255,255,255,0.13);
-
-      transition: 0.3s ease;
-    }
-
-    .progress-dot.active {
-      width: 30px;
-      background: var(--pink);
-    }
-
-    /* --------------------------------
-       EMOJI
-    -------------------------------- */
-
-    .big-emoji {
-      font-size: 3.2rem;
-
-      margin-bottom: 14px;
-
-      animation: gentleFloat 2.5s ease-in-out infinite;
-    }
-
-    @keyframes gentleFloat {
-      50% {
-        transform: translateY(-7px) rotate(-2deg);
-      }
-    }
-
-    /* --------------------------------
-       CARDS
-    -------------------------------- */
-
-    .card {
-      padding: 25px;
-
-      border-radius: 22px;
-
-      border: 1px solid var(--border);
-
-      background: var(--card);
-
-      box-shadow:
-        inset 0 1px 0 rgba(255,255,255,0.05);
-    }
-
-    .card p {
-      color: #eadde4;
-
-      font-size: 1rem;
-
-      line-height: 1.75;
-
-      margin-bottom: 16px;
-    }
-
-    .card p:last-child {
-      margin-bottom: 0;
-    }
-
-    .quote {
-      border-left: 3px solid var(--pink);
-
-      padding-left: 15px;
-
-      color: #f6dce6 !important;
-
-      font-style: italic;
-    }
-
-    /* --------------------------------
-       BUTTONS
-    -------------------------------- */
-
-    .actions {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-
-      gap: 10px;
-
-      flex-wrap: wrap;
-
-      margin-top: 25px;
-    }
-
-    .button {
-      min-height: 46px;
-
-      padding: 12px 20px;
-
-      border-radius: 999px;
-
-      border: 1px solid var(--border);
-
-      background: rgba(255,255,255,0.07);
-
-      color: var(--text);
-
-      font: inherit;
-
-      cursor: pointer;
-
-      transition: 0.2s ease;
-    }
-
-    .button:hover {
-      background: rgba(255,255,255,0.12);
-
-      transform: translateY(-2px);
-    }
-
-    .button.primary {
-      background: var(--pink);
-
-      color: #29151e;
-
-      border-color: transparent;
-
-      font-weight: 700;
-    }
-
-    .button:active {
-      transform: scale(0.97);
-    }
-
-    /* --------------------------------
-       TYPING TEXT
-    -------------------------------- */
-
-    .typing {
-      min-height: 260px;
-
-      text-align: left;
-
-      white-space: pre-wrap;
-
-      color: #eadde4;
-
-      line-height: 1.75;
-
-      font-size: 0.98rem;
-    }
-
-    .cursor {
-      display: inline-block;
-
-      width: 6px;
-      height: 1.05em;
-
-      margin-left: 3px;
-
-      vertical-align: -2px;
-
-      background: var(--pink);
-
-      border-radius: 2px;
-
-      animation: blink 1s infinite;
-    }
-
-    @keyframes blink {
-      50% {
-        opacity: 0;
-      }
-    }
-
-    /* --------------------------------
-       FINAL
-    -------------------------------- */
-
-    .final-heart {
-      font-size: 4rem;
-
-      margin-bottom: 15px;
-
-      animation: finalFloat 2s ease-in-out infinite;
-    }
-
-    @keyframes finalFloat {
-      50% {
-        transform: translateY(-8px) rotate(-4deg);
-      }
-    }
-
-    .signature {
-      margin-top: 18px;
-
-      color: #f2c9d8;
-
-      font-size: 0.9rem;
-    }
-
-    /* --------------------------------
-       MOBILE
-    -------------------------------- */
-
-    @media (max-width: 600px) {
-
-      body {
-        padding: 10px;
-      }
-
-      .story {
-        min-height: 620px;
-
-        padding: 30px 17px;
-
-        border-radius: 24px;
-      }
-
-      .card {
-        padding: 20px;
-      }
-
-      .card p {
-        font-size: 0.95rem;
-      }
-
-      .typing {
-        font-size: 0.94rem;
-      }
-
-      .heart-button {
-        width: 86px;
-        height: 86px;
-      }
-    }
-
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#140a33">
+<title>Paru, ready? 🎁</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;0,800;1,600&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{--ink:#140a33;--gold:#ffd23f;--rose:#ff4d8d;--paper:#fff6f0;--mute:#cdbff0;--line:rgba(255,246,240,.16);--cyan:#3ee0ff;--violet:#9b6bff}
+html,body{min-height:100%}
+body{min-height:100dvh;font-family:Nunito,system-ui,sans-serif;color:var(--paper);display:flex;justify-content:center;align-items:center;padding:14px;overflow-x:hidden;
+background:radial-gradient(circle at 85% 6%,rgba(62,224,255,.22),transparent 40%),radial-gradient(circle at 8% 92%,rgba(255,77,141,.28),transparent 42%),radial-gradient(circle at 50% 50%,rgba(155,107,255,.18),transparent 55%),var(--ink)}
+.float{position:fixed;bottom:-30px;pointer-events:none;opacity:0;animation:up linear forwards;z-index:0}
+@keyframes up{10%{opacity:.7}100%{transform:translateY(-115vh) rotate(25deg);opacity:0}}
+.card-wrap{position:relative;z-index:2;width:min(640px,100%);min-height:min(640px,calc(100dvh - 28px));display:flex;align-items:center;justify-content:center;padding:28px 18px;border-radius:28px;border:1px solid var(--line);background:rgba(255,246,240,.06);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 30px 80px rgba(0,0,0,.45),0 0 60px rgba(155,107,255,.2)}
+#screen{width:100%;text-align:center;animation:in .5s ease both}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:800;line-height:1.1;letter-spacing:-.02em;margin-bottom:16px}
+h1{font-size:clamp(1.9rem,8vw,3rem)}h2{font-size:clamp(1.6rem,6.5vw,2.4rem)}
+.emoji{font-size:3rem;margin-bottom:10px;display:block;animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-7px) rotate(-3deg)}}
+.sub{color:var(--mute);line-height:1.7;margin:0 auto 22px;max-width:460px}
+.box{text-align:left;padding:20px;border-radius:18px;border:1px solid var(--line);background:rgba(255,244,230,.06)}
+.box p{line-height:1.7;margin-bottom:12px}.box p:last-child{margin-bottom:0}
+.q{border-left:3px solid var(--rose);padding-left:12px;font-style:italic;color:#ffe27a}
+.btn{font:inherit;font-weight:800;min-height:48px;padding:12px 22px;border-radius:999px;border:1px solid var(--line);background:rgba(255,244,230,.09);color:var(--paper);cursor:pointer;transition:transform .15s}
+.btn:active{transform:scale(.95)}
+.btn.main{background:linear-gradient(135deg,#ffd23f,#ff9f43);color:#2b1500;border-color:transparent}
+.btn.yes{background:linear-gradient(135deg,#ff4d8d,#ff7ac0);color:#fff;border-color:transparent}
+.row{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;margin-top:24px;min-height:60px}
+.row.col{flex-direction:column}
+#no{touch-action:manipulation;max-width:100%}
+#no.run{position:fixed;z-index:50;transition:left .25s ease,top .25s ease}
+.dots{display:flex;justify-content:center;gap:6px;margin-bottom:22px}
+.dots i{width:18px;height:5px;border-radius:9px;background:var(--line)}
+.dots i.on{width:30px;background:linear-gradient(90deg,var(--rose),var(--gold))}
+.timer{display:flex;justify-content:center;gap:10px;margin:22px 0}
+.timer div{min-width:66px;padding:12px 6px;border-radius:16px;border:1px solid var(--line);background:rgba(255,244,230,.07)}
+.timer b{display:block;font-family:Fraunces,Georgia,serif;font-size:1.9rem;color:var(--cyan)}.timer span{font-size:.72rem;color:var(--mute)}
+.typing{min-height:300px;white-space:pre-wrap;line-height:1.75;font-size:.97rem}
+.cur{display:inline-block;width:6px;height:1em;margin-left:2px;vertical-align:-2px;background:var(--gold);animation:bl 1s infinite}
+@keyframes bl{50%{opacity:0}}
+.candle{font-size:5rem;background:none;border:0;cursor:pointer;display:block;margin:8px auto;animation:bob 2s ease-in-out infinite}
+.sig{margin-top:16px;color:var(--gold);font-size:.92rem}
+#cf{position:fixed;inset:0;pointer-events:none;z-index:60}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
 </head>
-
 <body>
+<main class="card-wrap"><div id="screen"></div></main>
+<canvas id="cf"></canvas>
 
-  <!-- ==========================================
-       STORY CONTAINER
-  =========================================== -->
+<script>
+/* ---------- config ---------- */
+const BIRTHDAY = new Date('2026-12-23T00:00:00+05:30');   // midnight IST
+const q = new URLSearchParams(location.search).get('t');   // ?t=open or ?t=lock for testing
+const isOpen = () => q==='open' || (q!=='lock' && Date.now() >= BIRTHDAY.getTime());
 
-  <main class="story">
+const NO_DODGE = ["no😒 really","ohh come on, ek baar try karlo 🥺","bhaag rahi hai ye button 🏃💨","pakad ke dikha 😂","okay ab tum jaan-bujh ke kar rahi ho 😭"];
+const NO_GROW  = ["Sach me? 😳 Last chance, soch lo...","ab to button itna bada ho gaya, ab to mat dabao 😭","tech person pe doubt, phir se? 😒 Ek baar yes pe click kardo please🥺"];
 
-    <div id="screen" class="screen"></div>
+const WISH = `Dear Paru,
 
-  </main>
+Happy 21st Birthday! 🎂🎉
 
+Tumne kaha tha ki birthday pe kuch special nahi hota. Toh aaj main chahta hu ki tumhe pata chale, tum khud special ho. Kisi din ki zarurat nahi, par aaj ka din bahana hai kehne ka.
 
-  <script>
+Tumhare liye meri wishes:
 
-    /* ==========================================
-       STORY DATA
-    =========================================== */
+✨ Jo tum chhupa ke sabko sambhalti ho, ek din koi tumhe bhi utna hi sambhale.
 
-    const apology = `Shubhi, I’m genuinely really sorry yaar 🥺❤️
+✨ Tumhari anxiety halki ho, aur tum khud ko utna dekho jitna hum tumhe dekhte hain. Tum kam nahi ho, Paru.
 
-I swear I didn’t mean that message for you at all.
+✨ Tumhari mehnat ko jo qadar milni chahiye, wo mile. Next CGL, aur jo bhi tum chaho, sab tumhara.
 
-Telegram was sitting in that tiny floating window while I was talking to my cousin on Instagram, and with the show running in the background, I just glanced at the messages and somehow my brain decided those messages were from Bipin 😭
+✨ Tumhare edits jaise sundar hain, tumhari life ke rang bhi waise hi sundar ho.
 
-And then I casually replied with my “easy dude” wala tone without even realising that you had written it. 🫠
+✨ Aur jo bhi pareshani chal rahi hai, wo jaldi suljhe. Tum akeli nahi ho.
 
-The moment you asked me “ye kya tha group pe?” I was like…
+Ek random group se shuru hui baat, aaj meri life ki achhi cheezon me se ek hai. Tumne ek anjaan pe bharosa kiya, aur mujhe lagta hai ye mere liye bahut badi baat hai.
 
-oh no.
+Thank you, Paru. Tum jaisi ho, waisi hi rehna.
 
-I’ve messed up. 😭
+Bas apna khayal rakhna. Hamesha. 🤍`;
 
-Please don’t think for even a second that I was trying to be disrespectful to you.
+const STORY = [
+ {e:"📱",t:"A random group, and an answer key",h:`
+  <p>Answer key aayi, aur ek ladki ki response sheet khul hi nahi rahi thi. Usne group me poocha ki koi screenshot bhej sakta hai?</p>
+  <p class="q">Just a small question. Par wahi se DM shuru hui, and it never really stopped.</p>
+  <p>Kuch hi hafton me, those random chats became a daily thing. Roz ki baatein, hasi, aur ek dusre ki khabar.</p>`},
+ {e:"🤍",t:"Trusting a stranger isn't easy",h:`
+  <p>Telegram jaisi jagah, jahan tumne khud kaha tha ki "Tg pe kya hi log hote h", aur jahan ladkiyon ko pareshan karne wale bhi milte hain.</p>
+  <p class="q">Phir bhi tumne ek anjaan se baat ki, aur dheere dheere khul ke ki.</p>
+  <p>Mujhe pata hai ye chhoti baat nahi hai, Paru. Tumne bharosa kiya, it really means a lot.</p>`},
+ {e:"📖",t:"Hamari apni diary",h:`
+  <p class="q">"Hum ek dusre ko jaante nahi, isliye story share kar sakti hu."</p>
+  <p>Tumne shuru me aisa kaha tha. Aur ab socho, hum jaante bhi hain, phir bhi tum utni hi aaram se kuch bhi keh deti ho.</p>
+  <p>Mere liye yahi sabse pyaari baat hai. Tumhare saath baat karna kabhi bojh nahi lagta. Aisa lagta hai ek safe si jagah hai, jahan tum jaisi ho waisi reh sakti ho.</p>`},
+ {e:"🌙",t:"Tum doosron ka bhi khayal rakhti ho",h:`
+  <p>Ek raat maine kaha ki mera dimaag kharab ho raha hai. Tumhara apna din bhi bhaari tha.</p>
+  <p class="q">Phir bhi tumne pehle poocha, "Kyu..?"</p>
+  <p>Sabko pata nahi chalta, par ye choti choti cheezein hi insaan ko bada banati hain. Apni pareshani ke beech bhi tum kisi aur ke liye ruk jaati ho.</p>`},
+ {e:"✨",t:"Tum jaisi ho, waisi hi kamaal ho",h:`
+  <p><b>Tumhari mehnat.</b> Tum bahut kuch apne dum pe sambhal rahi ho, aur wo bhi 21 se pehle hi. Itni clarity aur himmat bahut kam logon me hoti hai.</p>
+  <p><b>Tumhara hunar.</b> Tumhari editing kisi bhi achhe editor ko takkar de sakti hai. Aur tum khud ko utna credit nahi deti, jitna deserve karti ho.</p>
+  <p><b>Tumhara dil.</b> Tum kehti ho ki tumhari life boring hai. Mujhe nahi lagta. Jisme itna pyaar aur itni parwah ho, uski life boring nahi ho sakti.</p>`}
+];
 
-I’d never intentionally do that, especially after all the conversations we’ve had these past few days. 🥺
+/* ---------- helpers ---------- */
+const screen = document.getElementById('screen');
+let timer = null, ticker = null;
+document.querySelectorAll('body > #no').forEach(n => n.remove());
+function show(html){
+  clearTimeout(timer); clearInterval(ticker);
+  screen.style.animation='none'; void screen.offsetWidth; screen.style.animation='';
+  screen.innerHTML = html; scrollTo({top:0});
+}
+const pick = (a,i)=>a[i % a.length];
+const dots = n => `<div class="dots">${STORY.map((_,i)=>`<i class="${i===n?'on':''}"></i>`).join('')}<i class="${n===STORY.length?'on':''}"></i><i class="${n===STORY.length+1?'on':''}"></i></div>`;
 
-And honestly, I feel even worse because you trusted me enough to let me know the real Shubhi behind “Slayer” 😭.
+/* ---------- step 1: the Yes / No gag ---------- */
+function gag(){
+  let stage = 0, noCount = 0, size = 16;
+  show(`<span class="emoji">🎁</span>
+    <h1 id="msg">Ready for your birthday present, Paru? 🎁</h1>
+    <p class="sub">I made you a small surprise. Wanna open it? 🎁</p>
+    <div class="row" id="row"><button class="btn yes" id="yes">Yes 💖</button><button class="btn" id="no">No</button></div>`);
+  const msg = document.getElementById('msg'), yes = document.getElementById('yes'),
+        no = document.getElementById('no'), row = document.getElementById('row');
 
-The last thing I want is for one stupid misunderstanding and one badly-timed “easy dude” to make you feel like I don’t respect you.
-
-So yes…
-
-officially, sincerely, wholeheartedly…
-
-SORRY. 🥹🤍
-
-My brain was buffering, my Telegram was tiny, and my timing was absolutely terrible. 😭
-
-Please forgive this idiot? 🥺
-
-I promise  I’ll never text a word of bipin group and read the name before replying, not just the message on other groups. 😂
-
-And please don’t become all quiet and distant with me now…
-
-I actually really like talking to you, and I’d hate for our stupid little four-day friendship to get ruined because of something this silly. 🫶🏻
-
-I’m sorry, Shubhi.
-
-Really. 🤍`;
-
-
-    /* ==========================================
-       STATE
-    =========================================== */
-
-    const screen = document.getElementById("screen");
-
-    let currentStep = 0;
-
-    let typingTimer = null;
-
-
-    /* ==========================================
-       PROGRESS DOTS
-    =========================================== */
-
-    function progressDots() {
-
-      let html = "";
-
-      for (let i = 1; i <= 6; i++) {
-
-        html += `
-          <span
-            class="progress-dot ${i === currentStep ? "active" : ""}">
-          </span>
-        `;
-
-      }
-
-      return `<div class="progress">${html}</div>`;
+function dodge(){
+  if (no.parentNode !== document.body) document.body.appendChild(no);
+  no.classList.add('run');
+  const w = no.offsetWidth, h = no.offsetHeight, y = yes.getBoundingClientRect();
+  let x, t, tries = 0;
+  do {
+    x = 10 + Math.random()*(innerWidth - w - 20);
+    t = 10 + Math.random()*(innerHeight - h - 20);
+    tries++;
+  } while (tries < 30 && x < y.right+16 && x+w > y.left-16 && t < y.bottom+16 && t+h > y.top-16);
+  no.style.left = x+'px'; no.style.top = t+'px';
+}
+  function onNo(e){
+    e.preventDefault();
+    if (stage === 0){ msg.textContent = pick(NO_DODGE, noCount++); dodge(); }
+    else {
+      msg.textContent = pick(NO_GROW, noCount++);
+      size = Math.min(size + 7, 44); no.style.fontSize = size+'px'; no.style.padding = (size*.7)+'px '+(size*1.4)+'px';
     }
+  }
+  no.addEventListener('pointerdown', onNo);
+  no.addEventListener('click', e=>e.preventDefault());
 
+  yes.addEventListener('click', ()=>{
+    if (stage === 0){
+      stage = 1; noCount = 0;
+      no.classList.remove('run'); no.style.left = no.style.top = '';
+      row.appendChild(no);
+      row.classList.add('col');
+      msg.textContent = 'Are you sure? Tum abhi bhi "no" bol sakti ho, if you want 🥺';
+      size = 28; no.style.fontSize = size+'px'; no.style.padding = '20px 40px';
+    } else { afterYes(); }
+  });
+}
 
-    /* ==========================================
-       SCREEN TRANSITION
-    =========================================== */
+/* ---------- step 2: locked countdown, or straight to story ---------- */
+function afterYes(){ isOpen() ? story(0) : lock(); }
 
-    function changeScreen(html) {
-
-      if (typingTimer) {
-        clearTimeout(typingTimer);
-      }
-
-      screen.classList.remove("screen");
-
-      void screen.offsetWidth;
-
-      screen.classList.add("screen");
-
-      screen.innerHTML = html;
-
-      window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-      });
+function lock(){
+  show(`<span class="emoji">🔒</span>
+    <h1>Ye sirf tumhare birthday pe khulega 🎂</h1>
+    <p class="sub" id="lk">23 December, raat 12:00 baje. Tab tak intezaar karo, Paru 😌</p>
+    <div class="timer"><div><b id="d">0</b><span>din</span></div><div><b id="h">0</b><span>ghante</span></div><div><b id="m">0</b><span>min</span></div><div><b id="s">0</b><span>sec</span></div></div>
+    <div id="act"></div>`);
+  const set=(id,v)=>document.getElementById(id).textContent=String(v);
+  function tick(){
+    let ms = BIRTHDAY - Date.now(); if (q==='lock') ms = Math.max(ms, 5000);
+    if (ms <= 0 && q!=='lock'){
+      clearInterval(ticker); confetti();
+      document.getElementById('lk').textContent='Aa gaya wo din! 🎉 Happy Birthday, Paru!';
+      document.getElementById('act').innerHTML='<button class="btn main" id="go">Ab kholo 🎁</button>';
+      document.getElementById('go').onclick=()=>story(0); return;
     }
-
-
-    /* ==========================================
-       BUTTON HELPER
-    =========================================== */
-
-    function nextButton(text, step) {
-
-      return `
-        <button
-          type="button"
-          class="button primary"
-          data-next="${step}">
-          ${text}
-        </button>
-      `;
-
-    }
-
-
-    /* ==========================================
-       STORY SCREENS
-    =========================================== */
-
-    function renderStory() {
-
-      /* ------------------------------------------
-         SCREEN 0
-      ------------------------------------------ */
-
-      if (currentStep === 0) {
-
-        changeScreen(`
-
-          <div class="eyebrow">
-            a tiny digital note
-          </div>
-
-          <div class="big-emoji">
-            🥺
-          </div>
-
-          <h1>
-            Shubhi…
-            <br>
-            I owe you an apology.
-          </h1>
-
-          <p class="subtitle">
-            I could have just sent you a text.
-            <br>
-            But where’s the fun in that? 😭
-            <br><br>
-            So… I made you a tiny something.
-          </p>
-
-          <button
-            type="button"
-            class="heart-button"
-            data-next="1"
-            aria-label="Open apology">
-            ❤️‍🩹
-          </button>
-
-          <div class="tap-text">
-            tap the heart, please 👉🏻👈🏻
-          </div>
-
-        `);
-
-        return;
-      }
-
-
-      /* ------------------------------------------
-         SCREEN 1
-      ------------------------------------------ */
-
-      if (currentStep === 1) {
-
-        changeScreen(`
-
-          ${progressDots()}
-
-          <div class="eyebrow">
-            four days ago
-          </div>
-
-          <div class="big-emoji">
-            👀
-          </div>
-
-          <h2>
-            Then there was…
-            <br>
-            Slayer.
-          </h2>
-
-          <div class="card">
-
-            <p>
-              We met on Telegram.
-              You were hiding behind the name
-              <strong>“Slayer”</strong>,
-              pretending to be a boy because,
-              honestly, dealing with random DMs is exhausting. 😭
-            </p>
-
-            <p class="quote">
-              And somehow, despite the whole
-              secret-agent situation…
-              we actually started talking.
-            </p>
-
-            <p>
-              Deep talks.
-              Random talks.
-              Stupid talks.
-              The kind where four days somehow
-              starts feeling longer than four days.
-            </p>
-
-          </div>
-
-          <div class="actions">
-
-            ${nextButton(
-              "okay… continue 🥹",
-              2
-            )}
-
-          </div>
-
-        `);
-
-        return;
-      }
-
-
-      /* ------------------------------------------
-         SCREEN 2
-      ------------------------------------------ */
-
-      if (currentStep === 2) {
-
-        changeScreen(`
-
-          ${progressDots()}
-
-          <div class="eyebrow">
-            plot twist
-          </div>
-
-          <div class="big-emoji">
-            🕵🏻‍♀️
-          </div>
-
-          <h2>
-            And then I caught you.
-          </h2>
-
-          <div class="card">
-
-            <p>
-              Not because you told me.
-            </p>
-
-            <p>
-              Not because “Slayer” slipped up.
-            </p>
-
-            <p>
-              It was the emojis. 😭
-            </p>
-
-            <p>
-              Somehow I was like…
-              <strong>
-                “hmm. This is definitely a girl.”
-              </strong>
-              😂
-            </p>
-
-            <p>
-              And eventually I got to know
-              the person behind Slayer was actually
-              <strong>Shubhi</strong>. 🤍
-            </p>
-
-          </div>
-
-          <div class="actions">
-
-            ${nextButton(
-              "and then… disaster happened 💀",
-              3
-            )}
-
-          </div>
-
-        `);
-
-        return;
-      }
-
-
-      /* ------------------------------------------
-         SCREEN 3
-      ------------------------------------------ */
-
-      if (currentStep === 3) {
-
-        changeScreen(`
-
-          ${progressDots()}
-
-          <div class="eyebrow">
-            the incident
-          </div>
-
-          <div class="big-emoji">
-            💀
-          </div>
-
-          <h2>
-            My brain.exe
-            <br>
-            stopped working.
-          </h2>
-
-          <div class="card">
-
-            <p>
-              Telegram was sitting in a tiny
-              floating window.
-              I was talking to my cousin on Instagram.
-              A show was playing in the background.
-            </p>
-
-            <p>
-              Then a bunch of messages appeared
-              from the owner.
-            </p>
-
-            <p>
-              Someone asked whether the meeting
-              was today or tomorrow.
-            </p>
-
-            <p>
-              You replied that it was clearly
-              written that it was today.
-            </p>
-
-            <p class="quote">
-              And my genius brain looked at the
-              tiny window and somehow thought
-              <strong>you were Bipin.</strong> 😭
-            </p>
-
-            <p>
-              So I casually dropped:
-            </p>
-
-            <p class="quote">
-              “easy dude… late night 10:40
-              expect nahi karte log…”
-            </p>
-
-            <p>
-              …and immediately unlocked a
-              brand-new achievement:
-              <strong>
-                “why did I do that?” 🫠
-              </strong>
-            </p>
-
-          </div>
-
-          <div class="actions">
-
-            ${nextButton(
-              "okay, now the actual apology 🤍",
-              4
-            )}
-
-          </div>
-
-        `);
-
-        return;
-      }
-
-
-      /* ------------------------------------------
-         SCREEN 4
-      ------------------------------------------ */
-
-      if (currentStep === 4) {
-
-        changeScreen(`
-
-          ${progressDots()}
-
-          <div class="eyebrow">
-            no excuses. just sorry.
-          </div>
-
-          <div class="big-emoji">
-            🥺🤍
-          </div>
-
-          <h2>
-            I’m really,
-            <br>
-            really sorry.
-          </h2>
-
-          <div class="card">
-
-            <div
-              id="typing"
-              class="typing">
-            </div>
-
-          </div>
-
-        `);
-
-        startTyping();
-
-        return;
-      }
-
-
-      /* ------------------------------------------
-         SCREEN 5
-      ------------------------------------------ */
-
-      if (currentStep === 5) {
-
-        changeScreen(`
-
-          ${progressDots()}
-
-          <div class="final-heart">
-            🫶🏻
-          </div>
-
-          <div class="eyebrow">
-            one last thing
-          </div>
-
-          <h2>
-            Can we not let
-            <br>
-            one stupid message ruin this?
-          </h2>
-
-          <p class="subtitle">
-
-            I genuinely like talking to you, Shubhi.
-
-            <br><br>
-
-            And I’d rather keep discovering
-            the person behind “Slayer”
-            than have my stupid floating-window
-            brain ruin it. 😭
-
-          </p>
-
-          <div class="card">
-
-            <strong>
-              So… friends? 🥺👉🏻👈🏻
-            </strong>
-
-            <div class="signature">
-              — the idiot who will read the
-              name before replying next time 🤝🏻
-            </div>
-
-          </div>
-
-          <div class="actions">
-
-            ${nextButton(
-              "YES, YOU IDIOT 😂❤️",
-              0
-            )}
-
-          </div>
-
-        `);
-
-      }
-
-    }
-
-
-    /* ==========================================
-       TYPING ANIMATION
-    =========================================== */
-
-    function startTyping() {
-
-      const element = document.getElementById("typing");
-
-      if (!element) {
-        return;
-      }
-
-      let index = 0;
-
-      function type() {
-
-        if (index < apology.length) {
-
-          element.innerHTML =
-            apology.substring(0, index + 1)
-            +
-            `<span class="cursor"></span>`;
-
-          index++;
-
-          typingTimer =
-            setTimeout(type, 16);
-
-        } else {
-
-          element.innerHTML =
-            apology
-            +
-            `<span class="cursor"></span>`;
-
-        }
-
-      }
-
-      type();
-
-    }
-
-
-    /* ==========================================
-       GLOBAL STORY CLICK HANDLER
-       
-       IMPORTANT:
-       We use event delegation here so the buttons
-       continue working even after screens change.
-    =========================================== */
-
-    screen.addEventListener("click", function(event) {
-
-      const button =
-        event.target.closest("[data-next]");
-
-      if (!button) {
-        return;
-      }
-
-      const nextStep =
-        Number(button.dataset.next);
-
-      if (
-        Number.isNaN(nextStep) ||
-        nextStep < 0 ||
-        nextStep > 5
-      ) {
-        return;
-      }
-
-      currentStep = nextStep;
-
-      renderStory();
-
-    });
-
-
-    /* ==========================================
-       BACKGROUND HEARTS
-    =========================================== */
-
-    function createBackgroundHeart() {
-
-      const heart =
-        document.createElement("div");
-
-      heart.className =
-        "background-heart";
-
-      const hearts = [
-        "♡",
-        "♥",
-        "♡",
-        "💗",
-        "🤍"
-      ];
-
-      heart.textContent =
-        hearts[
-          Math.floor(
-            Math.random() * hearts.length
-          )
-        ];
-
-      heart.style.left =
-        Math.random() * 100 + "vw";
-
-      heart.style.bottom =
-        "-30px";
-
-      heart.style.fontSize =
-        (12 + Math.random() * 16) + "px";
-
-      heart.style.animationDuration =
-        (5 + Math.random() * 5) + "s";
-
-      document.body.appendChild(heart);
-
-      setTimeout(() => {
-        heart.remove();
-      }, 11000);
-
-    }
-
-
-    /* ==========================================
-       KEYBOARD SUPPORT
-    =========================================== */
-
-    document.addEventListener("keydown", function(event) {
-
-      /*
-        Enter / Space on the landing page
-        also opens the story.
-      */
-
-      if (
-        currentStep === 0 &&
-        (
-          event.key === "Enter" ||
-          event.key === " "
-        )
-      ) {
-
-        event.preventDefault();
-
-        currentStep = 1;
-
-        renderStory();
-
-      }
-
-    });
-
-
-    /* ==========================================
-       START EVERYTHING
-    =========================================== */
-
-    renderStory();
-
-
-    setInterval(
-      createBackgroundHeart,
-      700
-    );
-
-  </script>
-
+    const s=Math.floor(ms/1000);
+    set('d',Math.floor(s/86400)); set('h',Math.floor(s%86400/3600)); set('m',Math.floor(s%3600/60)); set('s',s%60);
+  }
+  tick(); ticker = setInterval(tick,1000);
+}
+
+/* ---------- step 3: the story ---------- */
+function story(n){
+  if (n === 0 && !story.began){ story.began = true; confetti();
+    return show(`<span class="emoji">🎂</span><h1>Happy Birthday, Paru!</h1>
+      <p class="sub">21 ki ho gayi aaj 🎂<br>Ye chhota sa gift sirf tumhare liye hai, Paru.</p>
+      <button class="btn main" onclick="story(0)">Kholo ✨</button>`); }
+  if (n < STORY.length){
+    const s = STORY[n];
+    return show(`${dots(n)}<span class="emoji">${s.e}</span><h2>${s.t}</h2><div class="box">${s.h}</div>
+      <div class="row"><button class="btn main" onclick="story(${n+1})">${n===STORY.length-1?'meri wish tumhare liye 💌':'aage 🥹'}</button></div>`);
+  }
+  wish();
+}
+
+function wish(){
+  show(`${dots(STORY.length)}<span class="emoji">💌</span><h2>Meri taraf se</h2><div class="box"><div class="typing" id="ty"></div></div>
+    <div class="row"><button class="btn main" id="nx" style="display:none" onclick="finale()">Ek last cheez 🕯️</button></div>`);
+  const el = document.getElementById('ty'); let i = 0;
+  (function type(){
+    if (i < WISH.length){ el.innerHTML = WISH.slice(0,++i)+'<span class="cur"></span>'; scrollTo({top:document.body.scrollHeight});
+      timer = setTimeout(type, 22); }
+    else { el.textContent = WISH; document.getElementById('nx').style.display=''; }
+  })();
+  el.addEventListener('click',()=>{ i = WISH.length; });  // tap to skip typing
+}
+
+function finale(){
+  show(`${dots(STORY.length+1)}<h2>Ek wish maango, Paru ✨</h2>
+    <p class="sub">Aankhein band karo, wish socho, aur candle pe tap karke phoonk maaro.</p>
+    <button class="candle" id="cd" aria-label="Blow the candle">🕯️</button>
+    <div id="after"></div>`);
+  document.getElementById('cd').onclick = function(){
+    this.textContent='🎂'; this.onclick=null; confetti(); confetti(true);
+    document.getElementById('after').innerHTML =
+      `<p class="sub">Wish locked in. I really hope it comes true 🤞<br>You are very special, Paru. Always remember that 🤍</p>
+       <div class="sig">— kunal 🤝🏻</div>
+       <div class="row"><button class="btn" onclick="story.began=false;gag()">Replay 🔁</button></div>`;
+  };
+}
+
+/* ---------- confetti ---------- */
+const cv = document.getElementById('cf'), cx = cv.getContext('2d'); let parts = [], raf = null;
+function sz(){ cv.width = innerWidth; cv.height = innerHeight; } sz(); addEventListener('resize', sz);
+function confetti(side){
+const cols=['#ffd23f','#ff4d8d','#3ee0ff','#9b6bff','#fff6f0'];
+  for(let i=0;i<110;i++) parts.push({x:side?cv.width*Math.random():cv.width/2,y:side?-10:cv.height*.45,
+    vx:(Math.random()-.5)*(side?3:12),vy:side?2+Math.random()*3:-Math.random()*13-3,r:3+Math.random()*4,c:cols[i%5],rot:Math.random()*6});
+  if(!raf) raf=requestAnimationFrame(draw);
+}
+function draw(){
+  cx.clearRect(0,0,cv.width,cv.height);
+  parts.forEach(p=>{p.vy+=.18;p.x+=p.vx;p.y+=p.vy;p.rot+=.1;cx.save();cx.translate(p.x,p.y);cx.rotate(p.rot);cx.fillStyle=p.c;cx.fillRect(-p.r,-p.r/2,p.r*2,p.r);cx.restore();});
+  parts = parts.filter(p=>p.y<cv.height+20);
+  raf = parts.length ? requestAnimationFrame(draw) : null;
+  if(!raf) cx.clearRect(0,0,cv.width,cv.height);
+}
+
+/* ---------- floating background ---------- */
+setInterval(()=>{
+  const d=document.createElement('div'); d.className='float';
+  d.textContent=['🎈','✨','💗','🎂','🤍'][Math.floor(Math.random()*5)];
+  d.style.left=Math.random()*100+'vw'; d.style.fontSize=(14+Math.random()*16)+'px';
+  d.style.animationDuration=(6+Math.random()*5)+'s'; document.body.appendChild(d);
+  setTimeout(()=>d.remove(),11500);
+},900);
+
+gag();
+</script>
 </body>
 </html>
